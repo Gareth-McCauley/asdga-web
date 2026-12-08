@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>ASDGA | Your digital hub</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">ASDGA<span>.</span></a>
+    <nav>
+      <a href="#games">Games</a>
+      <a href="#tools">Tools</a>
+      <a href="#projects">Projects</a>
+    </nav>
+    <button id="accountButton" class="secondary">Account</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <p class="eyebrow">YOUR DIGITAL HUB</p>
+      <h1>One place for<br><span>everything.</span></h1>
+      <p class="muted intro">Games, useful tools and projects. More coming soon.</p>
+      <a class="button-link" href="#games">Explore ASDGA</a>
+    </section>
+
+    <section id="games" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">PLAY</p><h2>Games</h2></div>
+        <span class="pill">1 GAME AVAILABLE</span>
+      </div>
+      <article class="game-card">
+        <div>
+          <p class="eyebrow">ARCADE · SURVIVAL</p>
+          <h3>Dodge or Die</h3>
+          <p class="muted">Survive falling blocks, collect rainbow points and climb the global leaderboard.</p>
+          <button id="playButton">Play now</button>
+        </div>
+        <div class="game-art" aria-hidden="true"><span></span><i></i><b></b></div>
+      </article>
+    </section>
+
+    <section id="tools" class="section">
+      <p class="eyebrow">COMING LATER</p><h2>Useful tools</h2>
+      <p class="muted">A home for handy online tools and little utilities.</p>
+      <div class="placeholder-grid"><div>Converters</div><div>Generators</div><div>More tools</div></div>
+    </section>
+
+    <section id="projects" class="section">
+      <p class="eyebrow">MADE HERE</p><h2>Projects</h2>
+      <p class="muted">A place to show off experiments and things being built.</p>
+    </section>
+
+    <section id="gameScreen" class="section hidden">
+      <div class="section-heading">
+        <div><p class="eyebrow">ARCADE</p><h2>Dodge or Die</h2></div>
+        <button id="backButton" class="secondary">Back to home</button>
+      </div>
+
+      <div class="game-layout">
+        <div class="game-column">
+          <div class="game-settings panel">
+            <label>Mode
+              <select id="mode">
+                <option value="easy">Easy</option>
+                <option value="normal" selected>Normal</option>
+                <option value="hard">Hard</option>
+                <option value="impossible">Impossible</option>
+              </select>
+            </label>
+            <label class="name-label">Player name
+              <input id="playerName" maxlength="16" placeholder="Sign in to play online" disabled>
+            </label>
+            <label class="check-label"><input type="checkbox" id="anonymous"> Anonymous score</label>
+            <button id="startButton">Start game</button>
+            <p id="message" class="message" aria-live="polite"></p>
+          </div>
+
+          <div class="stats">
+            <strong id="score">Score: 0</strong>
+            <strong id="catches">Collected: 0</strong>
+            <strong id="modeDisplay">Mode: NORMAL</strong>
+          </div>
+          <canvas id="game" width="400" height="500" aria-label="Dodge or Die game"></canvas>
+          <div class="mobile-controls">
+            <button id="leftButton" class="secondary">← LEFT</button>
+            <button id="rightButton" class="secondary">RIGHT →</button>
+          </div>
+          <p class="muted small">Use A/D or the arrow keys to move.</p>
+          <div class="panel points">
+            <h3>Rainbow points</h3>
+            <p><span class="red">Red 10</span> · <span class="orange">Orange 15</span> · <span class="yellow">Yellow 20</span></p>
+            <p><span class="green">Green 25</span> · <span class="blue">Blue 30</span></p>
+            <p><span class="indigo">Indigo 40</span> · <span class="violet">Violet 50</span></p>
+          </div>
+          <div id="adminPanel" class="panel hidden admin-panel">
+            <h3>Admin controls</h3>
+            <p class="muted small">Server-verified admin account</p>
+            <button data-cheat="noclip" class="secondary">Noclip: OFF</button>
+            <button data-cheat="god" class="secondary">God mode: OFF</button>
+            <button data-cheat="slow" class="secondary">Slow motion: OFF</button>
+            <button data-cheat="magnet" class="secondary">Magnet: OFF</button>
+            <button id="clearBlocks" class="secondary">Clear screen</button>
+            <button id="boostScore" class="secondary">+1000 score</button>
+            <button id="pauseButton" class="secondary">Pause / resume</button>
+          </div>
+        </div>
+
+        <aside class="panel leaderboard">
+          <div class="section-heading"><h3>Global leaderboard</h3><button id="refreshBoard" class="secondary small-button">Refresh</button></div>
+          <ol id="leaderboard"><li>Loading scores...</li></ol>
+          <p id="boardMessage" class="muted small">Top 10 scores from all players.</p>
+          <button id="clearScores" class="secondary hidden">Clear my local scores</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>ASDGA</strong><span>Built for curious minds.</span></footer>
+
+  <div id="accountModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+      <p class="eyebrow">ASDGA ACCOUNT</p>
+      <h2 id="accountTitle">Welcome back</h2>
+      <div id="authForms">
+        <label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label>
+        <label id="usernameWrap" class="hidden">Username<input id="username" maxlength="16" placeholder="Your display name"></label>
+        <div class="auth-actions">
+          <button id="signInButton">Sign in</button>
+          <button id="signUpButton" class="secondary">Create account</button>
+        </div>
+      </div>
+      <div id="signedInPanel" class="hidden">
+        <p id="signedInAs" class="muted"></p>
+        <button id="signOutButton" class="secondary">Sign out</button>
+      </div>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script>
+    // Supabase's public anon/publishable key belongs here. Never put the service-role key in this file.
+    window.ASDGA_SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+    window.ASDGA_SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
+  </script>
+  <script src="/app.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>
