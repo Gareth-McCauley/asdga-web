@@ -50,3 +50,17 @@ canvas{display:block;background:#202030;border:2px solid #555;border-radius:9px;
 .modal-close{position:absolute;right:14px;top:12px;background:transparent;color:#fff;font-size:26px;padding:4px 9px}
 .auth-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){nav{gap:12px;font-size:12px}.topbar{padding:0 15px}.topbar>.secondary{padding:9px}.game-layout{grid-template-columns:1fr}.leaderboard{position:static}.game-settings{align-items:stretch}.game-settings label{min-width:42%}.game-settings input,.game-settings select{width:100%}.mobile-controls{display:flex}.game-card{padding:24px}.game-art{width:115px;height:110px}.placeholder-grid{grid-template-columns:1fr}footer{padding:24px;gap:10px;flex-wrap:wrap}}
+
+
+.custom-games{margin-top:22px}
+.custom-games h3{font-size:22px}
+.custom-game-form{display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,2fr) auto;gap:12px;align-items:end;margin-top:16px}
+.custom-game-form label{display:flex;flex-direction:column;gap:7px;color:#bbb;font-size:12px}
+.custom-game-form input{width:100%}
+.custom-game-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.custom-game-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:#252538;border:1px solid #3b3b52;border-radius:10px;min-width:0}
+.custom-game-item a{color:var(--cyan);font-weight:700;overflow-wrap:anywhere}
+.remove-game{padding:7px 10px;font-size:11px;flex-shrink:0}
+.auth-mode-button{margin-top:12px;width:100%}
+.auth-actions button.hidden{display:none}
+@media(max-width:760px){.custom-game-form{grid-template-columns:1fr}.custom-game-form button{width:100%}}
