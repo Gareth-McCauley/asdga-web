@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lucky Felt – 22 games, pure JavaScript</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="nav-back" href="/">← Back to ASDGA</a>
+    <header>
+      <div class="logo">Lucky Felt</div>
+      <div class="balance">Balance: <span id="balance">£100.00</span></div>
+    </header>
+
+    <h1>22 games · pure JavaScript</h1>
+    <p class="subtitle">No React. No real money. Start with £100 virtual cash.</p>
+
+    <h2 style="color:var(--gold);font-size:1.1rem;margin:1.5rem 0 0.75rem">Card games</h2>
+    <div class="card-grid">
+      <article class="game-card"><h2>Blackjack</h2><p>Beat the dealer to 21.</p><a class="btn btn-primary" href="blackjack.html">Play</a></article>
+      <article class="game-card"><h2>Texas Hold'em</h2><p>Best five-card hand vs the house.</p><a class="btn btn-primary" href="holdem.html">Play</a></article>
+      <article class="game-card"><h2>Video Poker</h2><p>Jacks or Better.</p><a class="btn btn-primary" href="poker.html">Play</a></article>
+      <article class="game-card"><h2>Three Card Poker</h2><p>Ante vs dealer.</p><a class="btn btn-primary" href="three-card.html">Play</a></article>
+      <article class="game-card"><h2>Caribbean Stud</h2><p>Five-card stud vs dealer.</p><a class="btn btn-primary" href="caribbean.html">Play</a></article>
+      <article class="game-card"><h2>Let It Ride</h2><p>Three bets, one hand.</p><a class="btn btn-primary" href="let-it-ride.html">Play</a></article>
+      <article class="game-card"><h2>Baccarat</h2><p>Player, Banker or Tie.</p><a class="btn btn-primary" href="baccarat.html">Play</a></article>
+      <article class="game-card"><h2>Casino War</h2><p>High card wins.</p><a class="btn btn-primary" href="war.html">Play</a></article>
+      <article class="game-card"><h2>Red Dog</h2><p>Third card in the spread?</p><a class="btn btn-primary" href="red-dog.html">Play</a></article>
+      <article class="game-card"><h2>Acey Deucey</h2><p>Middle card between?</p><a class="btn btn-primary" href="acey-deucey.html">Play</a></article>
+      <article class="game-card"><h2>Higher or Lower</h2><p>Guess the next card.</p><a class="btn btn-primary" href="higher-lower.html">Play</a></article>
+    </div>
+
+    <h2 style="color:var(--gold);font-size:1.1rem;margin:1.5rem 0 0.75rem">Table & dice</h2>
+    <div class="card-grid">
+      <article class="game-card"><h2>Roulette</h2><p>Red, black, odd, even…</p><a class="btn btn-primary" href="roulette.html">Play</a></article>
+      <article class="game-card"><h2>Craps</h2><p>Pass line.</p><a class="btn btn-primary" href="craps.html">Play</a></article>
+      <article class="game-card"><h2>Sic Bo</h2><p>Three-dice totals.</p><a class="btn btn-primary" href="sic-bo.html">Play</a></article>
+      <article class="game-card"><h2>Chuck-a-Luck</h2><p>Pick a number 1–6.</p><a class="btn btn-primary" href="chuck-a-luck.html">Play</a></article>
+      <article class="game-card"><h2>Crown & Anchor</h2><p>Nautical symbols.</p><a class="btn btn-primary" href="crown-anchor.html">Play</a></article>
+      <article class="game-card"><h2>Dice Duel</h2><p>You vs the house die.</p><a class="btn btn-primary" href="dice-duel.html">Play</a></article>
+      <article class="game-card"><h2>Pig</h2><p>Bank before you roll a 1.</p><a class="btn btn-primary" href="pig.html">Play</a></article>
+      <article class="game-card"><h2>Potato Doubles</h2><p>Chase double sixes.</p><a class="btn btn-primary" href="doubles.html">Play</a></article>
+      <article class="game-card"><h2>Shut the Box</h2><p>Close tiles 1–9.</p><a class="btn btn-primary" href="shut-the-box.html">Play</a></article>
+      <article class="game-card"><h2>Yahtzee</h2><p>Five dice, three rolls.</p><a class="btn btn-primary" href="yahtzee.html">Play</a></article>
+      <article class="game-card"><h2>Slots</h2><p>Three-reel classic.</p><a class="btn btn-primary" href="slots.html">Play</a></article>
+    </div>
+
+    <footer>
+      <p>Virtual currency only · Not real gambling · Pure HTML/CSS/JS</p>
+      <p><button type="button" class="btn btn-secondary" id="reset-balance">Reset balance to £100</button></p>
+    </footer>
+  </div>
+  <script type="module">
+    import { loadBalance, saveBalance, formatMoney } from "./js/money.js";
+    const el = document.getElementById("balance");
+    const refresh = () => { el.textContent = formatMoney(loadBalance()); };
+    refresh();
+    document.getElementById("reset-balance").addEventListener("click", () => { saveBalance(100); refresh(); });
+  </script>
+</body>
+</html>

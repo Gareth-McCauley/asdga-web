@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blackjack – Lucky Felt</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="nav-back" href="index.html">← Back to lobby</a>
+
+    <header>
+      <div class="logo">Blackjack</div>
+      <div class="balance">Balance: <span id="balance">£100.00</span></div>
+    </header>
+
+    <div class="table">
+      <div class="hand-label">Dealer <span id="dealer-total"></span></div>
+      <div class="hand" id="dealer-hand"></div>
+
+      <div class="hand-label">You <span id="player-total"></span></div>
+      <div class="hand" id="player-hand"></div>
+
+      <p class="status" id="status"></p>
+    </div>
+
+    <div class="bet-row">
+      <label>
+        Bet
+        <input type="number" id="bet-input" min="1" step="1" value="10" />
+      </label>
+      <button type="button" class="btn btn-secondary" data-chip="5">£5</button>
+      <button type="button" class="btn btn-secondary" data-chip="10">£10</button>
+      <button type="button" class="btn btn-secondary" data-chip="25">£25</button>
+      <button type="button" class="btn btn-secondary" id="all-in">All in</button>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="deal">Deal</button>
+      <button type="button" class="btn btn-success" id="hit" disabled>Hit</button>
+      <button type="button" class="btn btn-secondary" id="stand" disabled>Stand</button>
+      <button type="button" class="btn btn-secondary" id="new-round" disabled>New round</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/blackjack-game.js"></script>
+</body>
+</html>

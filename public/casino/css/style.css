@@ -1,0 +1,336 @@
+/* Lucky Felt – vanilla CSS */
+
+:root {
+  --bg: #0f1a14;
+  --felt: #0d4a2e;
+  --felt-light: #136b42;
+  --gold: #d4a017;
+  --gold-light: #f0c040;
+  --text: #f5f0e6;
+  --muted: #a8b5a0;
+  --danger: #e74c3c;
+  --success: #2ecc71;
+  --card-bg: #1a2e24;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(ellipse at top, #163d2a 0%, var(--bg) 70%);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.25);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+}
+
+.balance {
+  background: var(--card-bg);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance span {
+  color: var(--gold-light);
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+  color: var(--gold);
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.game-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+  transition: border-color 0.15s, transform 0.15s;
+  box-shadow: var(--shadow);
+}
+
+.game-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.game-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  color: var(--gold-light);
+}
+
+.game-card p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #1a1200;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--gold-light);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--muted);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #0a1f12;
+}
+
+/* Game table */
+.table {
+  background: var(--felt);
+  border: 4px solid #0a2e1c;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35), var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+.hand-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 4.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.playing-card {
+  width: 3.2rem;
+  height: 4.4rem;
+  background: #fff;
+  color: #111;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  user-select: none;
+}
+
+.playing-card.red {
+  color: #c0392b;
+}
+
+.playing-card.back {
+  background: linear-gradient(135deg, #1a3a5c, #0d1f33);
+  color: transparent;
+  border: 2px solid #2a5a8c;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.bet-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.bet-row input[type="number"] {
+  width: 5.5rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--muted);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.status {
+  min-height: 1.5rem;
+  margin: 0.75rem 0;
+  font-weight: 600;
+}
+
+.status.win {
+  color: var(--success);
+}
+
+.status.lose {
+  color: var(--danger);
+}
+
+.status.push {
+  color: var(--gold-light);
+}
+
+/* Roulette specific */
+.wheel-result {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 1rem 0;
+  min-height: 3rem;
+}
+
+.wheel-result.red {
+  color: #e74c3c;
+}
+
+.wheel-result.black {
+  color: #ecf0f1;
+}
+
+.wheel-result.green {
+  color: #2ecc71;
+}
+
+.bet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.bet-btn {
+  padding: 0.7rem 0.5rem;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: var(--card-bg);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.bet-btn:hover {
+  border-color: var(--gold);
+}
+
+.bet-btn.selected {
+  border-color: var(--gold);
+  background: rgba(212, 160, 23, 0.2);
+}
+
+.bet-btn.red-bet {
+  border-color: #c0392b;
+}
+
+.bet-btn.black-bet {
+  border-color: #7f8c8d;
+}
+
+.nav-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.nav-back:hover {
+  color: var(--gold-light);
+}
+
+footer {
+  margin-top: 3rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

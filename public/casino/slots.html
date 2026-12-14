@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slots – Lucky Felt</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="nav-back" href="index.html">← Back to lobby</a>
+    <header><div class="logo">Slots</div><div class="balance">Balance: <span id="balance">£100.00</span></div></header>
+    <div class="table" style="text-align:center">
+      <div class="wheel-result" id="reels" style="font-size:3rem;letter-spacing:0.3rem">🍒 🍋 🔔</div>
+      <p class="status" id="status">Three of a kind pays best. Any pair pays 1:1.</p>
+    </div>
+    <div class="bet-row">
+      <label>Bet <input type="number" id="bet-input" min="1" value="5" /></label>
+      <button class="btn btn-secondary" data-chip="1">£1</button>
+      <button class="btn btn-secondary" data-chip="5">£5</button>
+      <button class="btn btn-secondary" data-chip="10">£10</button>
+    </div>
+    <div class="controls" style="justify-content:center">
+      <button class="btn btn-primary" id="spin">Spin</button>
+    </div>
+  </div>
+  <script type="module" src="js/slots-game.js"></script>
+</body>
+</html>
