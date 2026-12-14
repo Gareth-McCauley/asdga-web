@@ -30,7 +30,7 @@
     <section id="games" class="section">
       <div class="section-heading">
         <div><p class="eyebrow">PLAY</p><h2>Games</h2></div>
-        <span class="pill">1 GAME AVAILABLE</span>
+        <span class="pill">DODGE OR DIE + YOUR LINKS</span>
       </div>
       <article class="game-card">
         <div>
@@ -41,6 +41,24 @@
         </div>
         <div class="game-art" aria-hidden="true"><span></span><i></i><b></b></div>
       </article>
+
+      <div class="custom-games panel">
+        <h3>Your game links</h3>
+        <p class="muted small">Add a link to a game or project and launch it from ASDGA. Links are saved in this browser.</p>
+        <form id="customGameForm" class="custom-game-form">
+          <label>Game name
+            <input id="customGameName" maxlength="40" placeholder="e.g. My game" required>
+          </label>
+          <label>Website URL
+            <input id="customGameUrl" type="url" inputmode="url" placeholder="https://example.com" required>
+          </label>
+          <button type="submit">Add game</button>
+        </form>
+        <p id="customGameMessage" class="message" aria-live="polite"></p>
+        <div id="customGameList" class="custom-game-list">
+          <p class="muted small">No custom links added yet.</p>
+        </div>
+      </div>
     </section>
 
     <section id="tools" class="section">
@@ -129,11 +147,12 @@
       <div id="authForms">
         <label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
         <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label>
-        <label id="usernameWrap" class="hidden">Username<input id="username" maxlength="16" placeholder="Your display name"></label>
+        <label id="usernameWrap" class="hidden">Username<input id="username" maxlength="16" autocomplete="nickname" placeholder="Your display name"></label>
         <div class="auth-actions">
           <button id="signInButton">Sign in</button>
-          <button id="signUpButton" class="secondary">Create account</button>
+          <button id="signUpButton" class="secondary hidden">Create account</button>
         </div>
+        <button id="authModeButton" class="auth-mode-button secondary" type="button">Need an account? Create one</button>
       </div>
       <div id="signedInPanel" class="hidden">
         <p id="signedInAs" class="muted"></p>
