@@ -102,11 +102,12 @@ app.post("/api/scores", requireDatabase, scoreLimiter, async (req, res) => {
   res.json({ ok: true });
 });
 
-app.get("*", (req, res) => {
+// Express 5 requires a named wildcard parameter for this fallback route.
+app.get("/{*splat}", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
 app.listen(port, () => {
-  console.log(`ASDGA is running on http://localhost:${port}`);
+  console.log("ASDGA is running on http://localhost:" + port);
   if (!configured) console.log("Supabase is not configured yet. See SETUP.md.");
 });
