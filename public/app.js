@@ -206,9 +206,13 @@
   function loadCustomGames() {
     const list = $("customGameList");
     list.replaceChildren();
+    // Replace this example URL with your own game link.
+    const savedGames = localStorage.getItem("asdga-custom-games");
     let games = [];
     try {
-      games = JSON.parse(localStorage.getItem("asdga-custom-games") || "[]");
+      games = savedGames === null
+        ? [{ name: "Your game", url: "https://example.com" }]
+        : JSON.parse(savedGames);
       if (!Array.isArray(games)) games = [];
     } catch (error) {
       games = [];
