@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roulette – Lucky Felt</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <a class="nav-back" href="index.html">← Back to lobby</a>
+
+    <header>
+      <div class="logo">Roulette</div>
+      <div class="balance">Balance: <span id="balance">£100.00</span></div>
+    </header>
+
+    <div class="table">
+      <div class="hand-label">Last spin</div>
+      <div class="wheel-result" id="result">—</div>
+      <p class="status" id="status"></p>
+    </div>
+
+    <div class="bet-row">
+      <label>
+        Bet amount
+        <input type="number" id="bet-input" min="1" step="1" value="10" />
+      </label>
+      <button type="button" class="btn btn-secondary" data-chip="5">£5</button>
+      <button type="button" class="btn btn-secondary" data-chip="10">£10</button>
+      <button type="button" class="btn btn-secondary" data-chip="25">£25</button>
+    </div>
+
+    <p class="hand-label">Choose a bet</p>
+    <div class="bet-grid" id="bet-grid"></div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="spin">Spin</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/roulette-game.js"></script>
+</body>
+</html>
